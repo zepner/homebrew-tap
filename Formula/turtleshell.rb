@@ -1,27 +1,27 @@
 class Turtleshell < Formula
   desc "Build anything. Carry less."
   homepage "https://github.com/zepner/homebrew-tap"
-  version "0.6.0-rc.1"
+  version "0.7.0-rc.1"
 
   on_macos do
     on_intel do
-      url "https://github.com/zepner/homebrew-tap/releases/download/v0.6.0-rc.1/turtleshell-0.6.0-rc.1-darwin-amd64.tar.gz"
-      sha256 "3cd2cee38f0cf2a888a771cea6fcd3c3bd201cd8d0dd4ccf944fa53a6a9e480d"
+      url "https://github.com/zepner/homebrew-tap/releases/download/v0.7.0-rc.1/turtleshell-0.7.0-rc.1-darwin-amd64.tar.gz"
+      sha256 "91eae265c0438aa032db9cc167abdb5e63924b5c1644a94b1c1501851cf87a57"
     end
     on_arm do
-      url "https://github.com/zepner/homebrew-tap/releases/download/v0.6.0-rc.1/turtleshell-0.6.0-rc.1-darwin-arm64.tar.gz"
-      sha256 "807daaa41a40aec4d0caac948c3ce2d1c82258367fd2c5404e99f1ab2145859a"
+      url "https://github.com/zepner/homebrew-tap/releases/download/v0.7.0-rc.1/turtleshell-0.7.0-rc.1-darwin-arm64.tar.gz"
+      sha256 "238cb4281ef4f6a500076335c6ea34030a02e37b535a254f425fb6f7d41a0f02"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/zepner/homebrew-tap/releases/download/v0.6.0-rc.1/turtleshell-0.6.0-rc.1-linux-amd64.tar.gz"
-      sha256 "1c8730ad8454bfd629766138f7537f6b2fcace64106f7bae0b1f475dd2f57514"
+      url "https://github.com/zepner/homebrew-tap/releases/download/v0.7.0-rc.1/turtleshell-0.7.0-rc.1-linux-amd64.tar.gz"
+      sha256 "fbb2bb547ba73b5151636491c64bfada6f1d34cb144deb5626fb06122e52d5bb"
     end
     on_arm do
-      url "https://github.com/zepner/homebrew-tap/releases/download/v0.6.0-rc.1/turtleshell-0.6.0-rc.1-linux-arm64.tar.gz"
-      sha256 "931c8d254c07d7460fd64dc60d4abecb23b18c76b6d2e801fb650970611c2314"
+      url "https://github.com/zepner/homebrew-tap/releases/download/v0.7.0-rc.1/turtleshell-0.7.0-rc.1-linux-arm64.tar.gz"
+      sha256 "94068c0a1da953c66f54b4aa7fff8dd3168400b2d2ebe82a067a3de238e5ee38"
     end
   end
 
