@@ -1,0 +1,5 @@
+entity: task
+requires:
+  completed: false
+set:
+  completed: true

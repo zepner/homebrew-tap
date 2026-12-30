@@ -1,0 +1,5 @@
+path: /
+title: Tasks
+blocks:
+  - form.new_task
+  - view.tasks

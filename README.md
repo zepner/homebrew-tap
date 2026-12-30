@@ -1,57 +1,88 @@
-# Turtle Shell
-**Build anything. Carry less.** · #TurtlePower
+# TurtleShell
 
-Imagine taking an idea and turning it into a working application while understanding more about how software works with every step.
+**Build anything. Carry less.**
 
-That's the experience of building in Turtle.
+TurtleShell is a declarative application framework for building observable applications with an AI coding assistant or by hand. Define entities, relationships, actions, triggers, workflows, views, forms and pages in application-owned YAML files. TurtleShell handles the common persistence and execution machinery; custom Go handlers and HTML templates are available where needed.
 
-Working alongside your favorite AI, you can bring your ideas to life without getting buried in technical complexity. Watch your application take shape, see how its pieces connect, follow processes as they happen, and understand what went wrong when something doesn't work.
+**Current published developer preview: 0.9.0-rc.1.** Intended for trusted local development, not public production hosting. This public repository contains distribution and developer documentation; you do not need access to the private framework source.
 
-Turtle makes the inner workings of your application visible, understandable and accessible.
+## Install and model an application
 
-The more you build, the more you learn. The more you learn, the more ambitious your ideas can become.
-
-**Bring your own AI. Build in Turtle.**
-
-## Start building in Turtle
+Install [Homebrew](https://brew.sh/) and run:
 
 ```bash
-brew install zepner/tap/turtleshell && turtle start myapp
+brew install zepner/tap/turtleshell
+turtle version
+turtle new myapp
+cd myapp
+turtle validate
+turtle build . /tmp/myapp.turtle
+turtle graph
 ```
 
-All you need is [Homebrew](https://brew.sh/) and [Docker](https://docs.docker.com/get-docker/) running. Turtle creates your first working application, starts your local environment and opens Turtle Studio.
+No Docker, PostgreSQL server or Go toolchain is required for this basic source-authoring path. The published 0.9.0-rc.1 uses `turtle new DIRECTORY`; do not assume commands from unreleased builds are available.
 
-Open the new `myapp` directory in your favorite AI coding assistant and describe what you want to build. Turtle includes the instructions your AI needs to get started.
+```text
+myapp/
+  AGENTS.md           Guidance for AI coding assistants
+  TURTLE.md           Language reference bundled with the executable
+  entity.task.yaml    Minimal starter model
+```
 
-**Your idea. Your AI. Your application.**
+Run `turtle studio --model` and open http://127.0.0.1:8090 to explore the application's architecture without querying the runtime. Use `turtle help`, `turtle language` and `turtle language --list` to discover supported commands and syntax.
 
-[Download Turtle Shell](https://github.com/zepner/homebrew-tap/releases/tag/v0.5.1-dev) for macOS or Linux if you prefer a standalone executable.
+## Build with your AI
 
-## What happens next?
+Open the application directory in your coding assistant and describe the application you want. For example:
 
-Your application opens at http://127.0.0.1:8080 and Turtle Studio at http://127.0.0.1:8090. Try creating a task and marking it complete. In Studio, explore how the application's definitions connect and observe its recorded activity.
+> Build me a personal project tracker using TurtleShell. It should help me organize projects, track tasks and see progress. Show me the file structure as we build.
 
-In your AI coding assistant, open the new application folder and try:
+The generated AGENTS.md and TURTLE.md explain the authoring process and accepted syntax. Keep application definitions in your own repository. Validate changes before running them. Do not invent unsupported syntax or recreate the framework's infrastructure in application code.
 
-> Read AGENTS.md and TURTLE.md. Help me build a personal project tracker in Turtle.
+## Run a working application
 
-Your application updates as its definitions change. Keep the terminal running while you build. Press Ctrl+C to stop the application and Studio; your records remain in the local database.
-
-To return to the same project, run:
+For persistent records and runtime execution, install [Docker](https://docs.docker.com/get-docker/) and make sure it is running. From a parent directory, use a fresh application name:
 
 ```bash
-cd myapp
+turtle start firstapp
+```
+
+This creates a task application, starts its local database and opens the application and Studio. The app is at http://127.0.0.1:8080 and Studio at http://127.0.0.1:8090. Try creating and completing a task.
+
+To run an existing application from its own directory:
+
+```bash
 turtle dev --watch
 ```
 
-In another terminal, from the same project directory, run `turtle studio`.
+In a second terminal in that same directory, run `turtle studio`. Press Ctrl+C to stop foreground processes; `turtle stop` stops the local database without deleting its volume. Do not move an application directory casually: local database identity is derived from its path.
 
-## Developer preview
+## Learn the language
 
-Turtle Shell 0.5.1-dev is an experimental release for trusted local development only. Do not expose the application or Studio to untrusted networks. The starter application is intentionally unauthenticated.
+| Resource | Purpose |
+| --- | --- |
+| [Language reference](docs/language.md) | Accepted definitions and syntax |
+| [Fields](docs/fields.md) | Types, constraints and relationships |
+| [Actions](docs/actions.md) | Named operations and custom behavior |
+| [Workflows](docs/workflows.md) | Sequences and durable background work |
+| [Scheduling](docs/scheduling.md) | Recurring operations |
+| [Webhooks](docs/webhooks.md) | Signed inbound events |
+| [Integrations](docs/integrations.md) | Restricted outbound HTTP |
+| [Notifications](docs/notifications.md) | System-only notification capability |
+| [First task application](examples/tasks/README.md) | Small complete declarative example |
 
-The Intel Mac installation and Homebrew smoke test have passed. Apple Silicon and Linux binaries are available, but their runtime verification is still pending.
+The language, fields, scheduling, webhooks, integrations and notifications references are snapshots of the documents embedded in the published 0.9.0-rc.1 candidate. Some retain historical development-branch wording; the release version and its bundled reference are the applicable boundary. The actions and workflows guides are companion documents from the same candidate, with references to unpublished examples identified. Use the installed executable's validation and help to resolve uncertainty. Report documentation gaps rather than assuming access to implementation source.
 
-Report installation problems or share feedback in [Issues](https://github.com/zepner/homebrew-tap/issues).
+## Download without Homebrew
 
-**Build anything. Carry less.**
+[Download v0.9.0-rc.1](https://github.com/zepner/homebrew-tap/releases/tag/v0.9.0-rc.1) for macOS or Linux, Intel/AMD64 or ARM64. Verify the published SHA256SUMS before extracting and running the matching executable. macOS binaries are ad-hoc signed; Developer ID signing and notarization are not yet available, so Gatekeeper may require explicit approval. Do not bypass security checks for unverified downloads.
+
+Native source-authoring smoke tests passed on all four targets in release CI; Linux AMD64 also passed database runtime smoke. The Intel Mac Homebrew upgrade and formula smoke test passed. Clean-machine installation and broader native runtime qualification remain open.
+
+## Preview boundaries and feedback
+
+The starter is unauthenticated. Keep application, Studio and database on trusted local systems. Use documented authentication and ownership rules for multi-user application experiments. Do not expose the preview publicly. Application-owned Go handlers are trusted code, not a sandbox. Public production support, compatibility guarantees and independent adoption have not been established.
+
+Report installation issues, unsupported requirements or documentation problems in [Issues](https://github.com/zepner/homebrew-tap/issues). Include the executable version, platform, minimal application definitions and observed error, excluding secrets and private data.
+
+**Your idea. Your AI. Your application.**

@@ -1,0 +1,6 @@
+entity: task
+fields:
+  - title
+  - completed
+actions:
+  - complete_task
