@@ -1,6 +1,6 @@
 # Turtle language reference
 
-This reference describes the accepted syntax on the development branch. Turtle uses a small, restricted YAML-like language: each file describes one part of the app. It is not a general YAML parser. Start with the README tutorial, then use this reference when writing definitions. The kernel parsers and builder tests settle any disagreement with this guide.
+This reference describes the accepted syntax on the development branch. Turtle uses a small, restricted YAML-like language: each file describes one part of the app. It is not a general YAML parser. Use this reference when writing definitions. Run `turtle language --list` for the installed topic index and `turtle language TOPIC` for a focused guide. The installed compiler settles syntax questions; use `turtle validate` before activation. Companion guides are embedded in the executable, not separate application files.
 
 ## Source files
 
@@ -24,7 +24,7 @@ Field types: string, text, boolean, integer, decimal, enum, date, datetime, emai
 
 Dates represent calendar days without time or timezone, use YYYY-MM-DD (years 0001–9999), and have native date inputs. Optional dates can be cleared on update with an empty value; omit them on create. Date fields support the dynamic default today, resolved on creation in the runtime host timezone. Forms prepopulate the resolved day; explicit dates win. Changing or removing a date default does not modify existing records. Adding a required date field to populated entities still requires explicit migration; optional new date fields are not backfilled.
 
-An exclamation mark immediately after the type makes a field required. Defaults are supported for boolean literals true/false, signed integer literals with at most nine digits (excluding the sign), exact decimal literals (see [Fields](fields.md)), today for dates and now for datetimes. Enums use expanded options and default metadata; see [Fields](fields.md).
+An exclamation mark immediately after the type makes a field required. Defaults are supported for boolean literals true/false, signed integer literals with at most nine digits (excluding the sign), exact decimal literals (see Fields (`turtle language fields`)), today for dates and now for datetimes. Enums use expanded options and default metadata; see Fields (`turtle language fields`).
 
 Reference targets must resolve. ref(ENTITY) is a single reference; ref(ENTITY)[] is a collection of unique record IDs. Optional collections default to empty; required collections must contain at least one record. Collections use native multi-select forms.
 
@@ -34,7 +34,7 @@ An optional reserved _unique section lists comma-separated groups of one to eigh
 
 Uniqueness is global within the entity type, not implicitly owner-scoped. PostgreSQL enforces derived unique keys on projection writes; collisions roll back the complete mutation. Reconciliation validates existing records atomically, and removing a declaration removes only the derived constraint, not data. Text and reference collections are not supported in unique keys in this increment.
 
-Optional expanded fields use exactly two-space-indented type, label, format, required, min, max, min_length and max_length keys as applicable. See [Fields](fields.md) for constraint rules. Type uses the same compact type, required marker and default grammar.
+Optional expanded fields use exactly two-space-indented type, label, format, required, min, max, min_length and max_length keys as applicable. See Fields (`turtle language fields`) for constraint rules. Type uses the same compact type, required marker and default grammar.
 
 Label is a nonempty unquoted presentation string. Forms and views inherit it; absent labels are derived from field names. Related view headings retain the relationship prefix and use declared labels when available. Labels and formatters affect the compiled registry hash but do not change physical field storage.
 
@@ -62,7 +62,7 @@ Native views derive per-record action visibility from existing preconditions and
 
 Preconditions are checked before mutation; all assignments apply atomically with projection and event updates.
 
-Native set/requires literals are limited to booleans, integers and enum options. See [Actions](actions.md) for custom Go handlers and creation inputs. Direct cross-entity updates support a related mapping keyed by single-record reference fields, each containing a nonempty set mapping of boolean, integer or enum literals. See [Actions](actions.md) for transactional and permission guarantees. Arbitrary expressions are not supported.
+Native set/requires literals are limited to booleans, integers and enum options. See Actions (`turtle language actions`) for custom Go handlers and creation inputs. Direct cross-entity updates support a related mapping keyed by single-record reference fields, each containing a nonempty set mapping of boolean, integer or enum literals. See Actions (`turtle language actions`) for transactional and permission guarantees. Arbitrary expressions are not supported.
 
 ## 3. Triggers
 
@@ -111,7 +111,7 @@ set:
 
 A workflow needs at least one defined custom action; all steps target one entity. Names cannot collide with action names. Sequential execution uses a stored step snapshot and a receipt per completed step. Resume continues from stored progress.
 
-Queue, wait and named output bindings are supported; see [Workflows](workflows.md) for syntax, retry policy and result passing. No parallel groups, nested workflows, conditional steps or whole-workflow atomic transactions. Separate schedule declarations can invoke supported actions. Authenticated workflow start and each step have separate permission checks.
+Queue, wait and named output bindings are supported; see Workflows (`turtle language workflows`) for syntax, retry policy and result passing. No parallel groups, nested workflows, conditional steps or whole-workflow atomic transactions. Separate schedule declarations can invoke supported actions. Authenticated workflow start and each step have separate permission checks.
 
 ## 5. Views
 
@@ -272,7 +272,7 @@ From the application directory, run turtle build . /tmp/notes.turtle to validate
 
 ## Not implemented
 
-The broader architecture documents discuss proposed external module runtime, general expressions, custom field widgets, external identity providers, public write APIs, richer layouts and deployment automation. Separate scheduling, signed inbound webhooks and system-only email notification declarations are implemented; see their dedicated specifications. They do not imply arbitrary trigger sources or public production ingress. Do not generate these declarations as if the current compiler accepted them. Use the kernel and builder tests to settle ambiguities.
+The broader architecture documents discuss proposed external module runtime, general expressions, custom field widgets, external identity providers, public write APIs, richer layouts and deployment automation. Separate scheduling, signed inbound webhooks and system-only email notification declarations are implemented; use `turtle language scheduling`, `turtle language webhooks` and `turtle language notifications`. They do not imply arbitrary trigger sources or public production ingress. Do not generate these declarations as if the current compiler accepted them. Use the installed compiler to settle syntax ambiguities.
 
 ## Runtime presentation boundary
 
@@ -304,7 +304,7 @@ No database access or arbitrary Go functions are exposed. Missing template keys 
 
 ### Application-owned Go handlers
 
-An action may use handler: NAME instead of set. Create handler.NAME.yaml with entity, reads and writes, and handler.NAME.go with package main and func Handle(p Params) (Result,error). Run turtle generate handler NAME to obtain a documented stub. The runtime builds the source using a local Go toolchain and standard library. The generated parameter bag contains declared scalar inputs, actor and action information. Return proposed changes; the runtime validates and commits them using its native version-checked mutation path. Handlers can be ordinary actions, workflow steps, queued jobs or direct trigger targets. They support boolean, integer, string and text fields. Execution is trusted local code, not a sandbox. Compilation and execution share a 45-second deadline; stdout is limited to 64 KiB. See [Actions](actions.md) and [Workflows](workflows.md) for guarantees and limitations.
+An action may use handler: NAME instead of set. Create handler.NAME.yaml with entity, reads and writes, and handler.NAME.go with package main and func Handle(p Params) (Result,error). Run turtle generate handler NAME to obtain a documented stub. The runtime builds the source using a local Go toolchain and standard library. The generated parameter bag contains declared scalar inputs, actor and action information. Return proposed changes; the runtime validates and commits them using its native version-checked mutation path. Handlers can be ordinary actions, workflow steps, queued jobs or direct trigger targets. They support boolean, integer, string and text fields. Execution is trusted local code, not a sandbox. Compilation and execution share a 45-second deadline; stdout is limited to 64 KiB. See Actions (`turtle language actions`) and Workflows (`turtle language workflows`) for guarantees and limitations.
 
 Optional `dependencies:` lists direct capability names. Names must be unique and known to the trusted catalog. An explicitly empty list is rejected; omit the key when no dependencies are needed. The default CLI catalog includes http, secrets, files, scheduler, webhooks and notifications. Handler dependency metadata does not inject executable interfaces; unsupported executable handler dependencies fail closed.
 
@@ -348,7 +348,7 @@ Creation actions can be trigger sources but cannot yet be workflow steps, trigge
 
 ### Static application assets
 
-The optional application-root `assets/` directory contains public CSS, JavaScript and images. Templates explicitly link `/assets/...`; no YAML property or automatic loading is needed. The compiler includes supported regular files in the package and hash, and `/assets` is reserved. See rendering.md for limits and security semantics. A custom page template provides its visible heading, layout and style; the native renderer is an unbranded fallback.
+The optional application-root `assets/` directory contains public CSS, JavaScript and images. Templates explicitly link `/assets/...`; no YAML property or automatic loading is needed. The compiler includes supported regular files in the package and hash, and `/assets` is reserved. Use `turtle language rendering` for limits and security semantics. A custom page template provides its visible heading, layout and style; the native renderer is an unbranded fallback.
 
 ## View pagination
 

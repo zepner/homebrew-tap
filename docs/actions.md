@@ -58,7 +58,7 @@ Handlers may read/write boolean, integer, string and text fields. Text results m
 
 The runtime checks authority before reading protected input and again before writing. A handler proposal is rejected if another operation changed the record in the meantime. Successful mutation, projection and events commit together. Workflow/job/trigger receipts also commit with the mutation. A handler can calculate twice under concurrency, so do not assume external side effects happen exactly once.
 
-Queued actions can declare a bounded retry policy; see [workflows](workflows.md). Direct actions do not automatically retry stale proposals. Use [language reference](language.md) for grammar and handler demo (example not included in this public documentation) for a runnable example.
+Queued actions can declare a bounded retry policy; see workflows (`turtle language workflows`). Direct actions do not automatically retry stale proposals. Use the full reference (`turtle language`) for grammar and handler demo (source-checkout example: `examples/handler-demo/README.md`, not bundled) for a runnable example.
 
 ## Cross-entity update action
 
@@ -90,14 +90,14 @@ Authenticated direct execution requires the named action grant and primary
 record scope, plus ENTITY.update and its scope for each related record.
 Native row actions and trusted CLI invocation are supported. Related actions
 can emit trigger source events but cannot be workflow steps or trigger targets.
-See task planner (example not included in this public documentation).
+See task planner (source-checkout example: `examples/action-parameters/README.md`, not bundled).
 
-Decimal values can be assigned through a required decimal! parameter on a synchronous native update action. See [Fields](fields.md) for precision and constraints. Fixed decimal action literals, preconditions and related decimal assignments are not yet supported.
+Decimal values can be assigned through a required decimal! parameter on a synchronous native update action. See Fields (`turtle language fields`) for precision and constraints. Fixed decimal action literals, preconditions and related decimal assignments are not yet supported.
 
-Enum membership does not itself enforce a transition graph. Use named actions with requires and set mappings for transitions; withhold generic update permission when direct changes must be prohibited. See examples/task-lifecycle.
+Enum membership does not itself enforce a transition graph. Use named actions with requires and set mappings for transitions; withhold generic update permission when direct changes must be prohibited. The source-checkout example `examples/task-lifecycle` is not bundled.
 
-Datetime values can be assigned through required datetime! parameters on synchronous native update actions. Inputs normalize to UTC before mutation. Fixed datetime literals and datetime preconditions remain unsupported. See [Fields](fields.md) and appointments (example not included in this public documentation).
+Datetime values can be assigned through required datetime! parameters on synchronous native update actions. Inputs normalize to UTC before mutation. Fixed datetime literals and datetime preconditions remain unsupported. See Fields (`turtle language fields`) and appointments (source-checkout example: `examples/appointments/README.md`, not bundled).
 
-Email and URL values can be assigned through matching required email! and url! parameters on synchronous native update actions. Values are validated without normalization. Fixed semantic text literals and preconditions are deferred. See contact directory (example not included in this public documentation).
+Email and URL values can be assigned through matching required email! and url! parameters on synchronous native update actions. Values are validated without normalization. Fixed semantic text literals and preconditions are deferred. See contact directory (source-checkout example: `examples/contact-directory/README.md`, not bundled).
 
-JSON values can be assigned through required json! parameters on synchronous native update actions. Values replace the whole JSON field; fixed literals, JSON preconditions and partial updates are deferred. See service analysis (example not included in this public documentation).
+JSON values can be assigned through required json! parameters on synchronous native update actions. Values replace the whole JSON field; fixed literals, JSON preconditions and partial updates are deferred. See service analysis (source-checkout example: `examples/service-analysis/README.md`, not bundled).

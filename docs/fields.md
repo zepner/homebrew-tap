@@ -22,7 +22,7 @@ Integer and decimal min/max and text min_length/max_length are optional. Integer
 
 Optional missing values are allowed. An explicit empty string has length zero. PostgreSQL counts Unicode code points; browser length checks count UTF-16 code units. Browser controls help users enter values, but database validation is authoritative. Tightening constraints checks existing records and rejects incompatible changes without rewriting them.
 
-Labels and formatters affect presentation, not physical field storage. See the [language reference](language.md) for supported formatters, references and unique field combinations.
+Labels and formatters affect presentation, not physical field storage. See the the full reference (`turtle language`) for supported formatters, references and unique field combinations.
 
 No arbitrary list, custom widget or custom field type syntax yet. The legacy SQL planner does not support all entity features; use turtle dev for reconciliation.
 
@@ -87,7 +87,7 @@ supported. Enum parameters derive membership from every compared or assigned
 field; parameter forms show the intersection of assignment options. Native
 action literals can set or require enum values. Custom option labels,
 enum uniqueness, managed user fields and custom Go handler enum fields
-are outside the initial contract. See examples/task-lifecycle.
+are outside the initial contract. The source-checkout example `examples/task-lifecycle` is not bundled.
 
 ## Datetime
 
@@ -211,3 +211,15 @@ shared attachments, S3 storage, online garbage collection, inline previews,
 file defaults, named creation actions with file inputs, ordinary action
 parameters, file sorting and managed user attachments are deferred.
 See examples/service-records.
+
+## Boolean form values
+
+Required boolean controls accept only true or false. A declared default is preselected on creation; editing uses the stored value. An optional boolean can explicitly be unset: a blank submitted value clears or omits its stored field, while false remains a real value. Omitting the input entirely uses the declared default on creation and preserves the existing value on update. The stored projection omits unset fields. Required blank inputs without a creation default are rejected; required fields cannot be cleared on update.
+
+## Relationship identity and errors
+
+Record IDs are globally unique within one application database, not per entity type. Use the actual ID returned by record creation or a record list. A reference must point to an existing record of the declared target entity; a collection uses an array of such IDs. Missing or wrong-type targets receive the same field-specific unavailable-target diagnostic. Authenticated operations still require reference authority and do not reveal whether inaccessible targets exist. Deleting a referenced record remains blocked by referential integrity.
+
+## Scalar constraint evolution
+
+For ordinary entities, existing boolean, integer and decimal fields may change requiredness and defaults without rewriting records. Tightening requiredness checks every existing record's physical value and current projection; missing or inconsistent values reject activation, even when a new default is declared. Populate missing values explicitly before tightening. Relaxing requiredness preserves records. New defaults affect future creation only; existing-field metadata changes do not increment record versions or emit backfill events. Managed user fields and requiredness changes for other field types retain existing migration restrictions. Field removal and incompatible type changes still require explicit migration.

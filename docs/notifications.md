@@ -43,4 +43,4 @@ A successful provider HTTP acknowledgment is not proof of inbox delivery. A lost
 
 Studio's Notifications mode displays declarations, provider names, job state, HTTP status and uncertainty/reconciliation metadata without message contents, recipient addresses or credentials. It is a trusted local read-only operator surface. Use turtle job uncertain, turtle job inspect ID and, only after confirming the outcome independently, turtle job resolve ID --outcome failed|succeeded. Do not rerun a workflow to force another delivery. No automatic resend is supported.
 
-See examples/notifications/README.md for setup. Production relay compatibility, inbox delivery, retention policies and deployment privilege separation remain unqualified.
+The source-checkout example `examples/notifications/README.md` is not bundled. Configure a compatible HTTPS relay and environment credential using `turtle language integrations`. Production relay compatibility, inbox delivery, retention policies and deployment privilege separation remain unqualified.

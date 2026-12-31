@@ -62,4 +62,4 @@ Views can display workflow.NAME.status as a read-only field (not_started, pendin
 
 ## Limits
 
-No nested workflows, cross-entity steps, conditional branches, parallel groups, arbitrary event waits, scheduler, timeout/cancellation or whole-workflow transactions. External side effects are not guaranteed exactly once. Manual retry of failed jobs is not available. See Bayline (example not included in this public documentation) for a complete example.
+No nested workflows, cross-entity steps, conditional branches, parallel groups, arbitrary event waits, scheduler, timeout/cancellation or whole-workflow transactions. External side effects are not guaranteed exactly once. Manual retry of failed jobs is not available. See Bayline (source-checkout example: `examples/service-intake/README.md`, not bundled) for a complete example.
